@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Path \"C:\\\\KLTN\" -Recurse | Select-Object FullName, @{Name=\"Type\";Expression={if\\($_.PSIsContainer\\){\"DIR\"}else{\"FILE\"}}}  | Sort-Object FullName | Format-Table -AutoSize)",
+      "Bash(python *)",
+      "PowerShell(Set-Content *)",
+      "PowerShell(python -c \"import requests; print\\('requests OK'\\)\" 2>&1; python -c \"from bs4 import BeautifulSoup; print\\('bs4 OK'\\)\" 2>&1; python -c \"import pandas_datareader; print\\('pandas_datareader OK'\\)\" 2>&1)",
+      "PowerShell(pip install *)",
+      "PowerShell(Get-Content *)",
+      "PowerShell(python -m playwright install chromium 2>&1)",
+      "PowerShell(Get-Job *)",
+      "WebSearch",
+      "Bash(Get-ChildItem -Recurse \"C:\\\\KLTN\" -Depth 3)",
+      "Bash(Select-Object FullName, Extension, Length)",
+      "Bash(Format-Table -AutoSize)",
+      "PowerShell(python -c \"import docx; print\\('python-docx available:', docx.__version__\\)\")"
+    ]
+  }
+}
